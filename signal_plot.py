@@ -2,9 +2,21 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def plot_signal(signal):
+def plot_signal(time, signal):
     plt.figure(figsize=(12, 6))
-    plt.plot(signal)
+    plt.plot(time, signal, linewidth=3)
+
+    plt.axhline(0, color="gray", linewidth=0.8, alpha=0.5)
+
+    plt.yticks([-1, 0, 1])
+
+    plt.gca().spines["top"].set_visible(False)
+    plt.gca().spines["bottom"].set_visible(False)
+    plt.gca().spines["right"].set_visible(False)
+
+    plt.ylabel("Amplitude")
+    plt.xlabel("Time (seconds)", labelpad=12)
+
     plt.show()
 
 
@@ -23,7 +35,7 @@ def main():
     # Plot signal
     samples_per_period = round(sample_rate / frequency)
 
-    plot_signal(sine[: samples_per_period + 1])
+    plot_signal(time[: samples_per_period + 1], sine[: samples_per_period + 1])
 
 
 if __name__ == "__main__":
