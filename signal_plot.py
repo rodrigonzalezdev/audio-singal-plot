@@ -1,8 +1,12 @@
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 
+PLOTS_DIR = Path(__file__).parent / "plots"
 
-def plot_signal(time, signal):
+
+def plot_signal(time, signal, save_path=None):
     plt.figure(figsize=(12, 6))
     plt.plot(time, signal, linewidth=3)
 
@@ -16,6 +20,10 @@ def plot_signal(time, signal):
 
     plt.ylabel("Amplitude")
     plt.xlabel("Time (seconds)", labelpad=12)
+
+    if save_path is not None:
+        save_path.parent.mkdir(parents=True, exist_ok=True)
+        plt.savefig(save_path, dpi=300)
 
     plt.show()
 
@@ -35,7 +43,11 @@ def main():
     # Plot signal
     samples_per_period = round(sample_rate / frequency)
 
-    plot_signal(time[: samples_per_period + 1], sine[: samples_per_period + 1])
+    plot_signal(
+        time[: samples_per_period + 1],
+        sine[: samples_per_period + 1],
+        save_path=PLOTS_DIR / "signal.png",
+    )
 
 
 if __name__ == "__main__":
